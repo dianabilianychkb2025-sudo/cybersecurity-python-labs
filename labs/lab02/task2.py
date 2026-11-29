@@ -130,7 +130,7 @@ def run_scanner(
     try:
         with open(path, encoding="utf-8") as f:
             targets = json.load(f)
-    except Exception as e:
+    except OSError as e:
         logging.error(f"Помилка читання JSON файлу: {e}")
         return
 
@@ -170,28 +170,33 @@ def run_scanner(
 
     if out_csv:
         out_path = Path(out_csv)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(out_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f)
-            writer.writerow(
-                [
-                    "Target Host",
-                    "Port",
-                    "Service",
-                    "Status",
-                    "Response Time (ms)",
-                    "Notes",
-                ],
-            )
-            for r in results:
+        try:
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(out_path, "w", newline="", encoding="utf-8") as f:
+                writer = csv.writer(f)
                 writer.writerow(
                     [
-                        r.host,
-                        r.port,
-                        r.service,
-                        r.status,
-                        r.response_time_ms,
-                        r.notes,
+                        "Target Host",
+                        "Port",
+                        "Service",
+                        "Status",
+                        "Response Time",
+                        "Notes",
                     ],
                 )
-        logging.info(f"\nDetailed scan report saved to {out_csv}")
+                for res in results:
+                    writer.writerow(
+                        [
+                            res.host,
+                            res.port,
+                            res.service,
+                            res.status,
+                            f"{res.response_time_ms:.1f} ms"
+                            if res.response_time_ms
+                            else "N/A",
+                            res.notes,
+                        ],
+                    )
+            logging.info(f"Детальний звіт збережено у {out_path}")
+        except OSError as e:
+            logging.error(f"Помилка збереження CSV файлу: {e}")

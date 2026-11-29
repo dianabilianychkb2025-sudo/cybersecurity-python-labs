@@ -93,9 +93,7 @@ class Admin(User):
     ) -> None:
         """Ініціалізація адміністратора з можливістю задати дозволи."""
         super().__init__(username, email, role="admin")
-        self.permissions: set[str] = (
-            set(permissions) if permissions else set()
-        )
+        self.permissions: set[str] = set(permissions) if permissions else set()
 
     def grant_permission(self, permission: str) -> None:
         """Надати дозвіл адміністратору."""

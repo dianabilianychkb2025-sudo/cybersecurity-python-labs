@@ -12,3 +12,13 @@
 1. **Запуск демонстрації Завдання 1 (demo):**
    ```bash
    python -m labs.lab02.main demo
+   
+2. **Запуск демонстрації Завдання 2 (analyze):**
+   ```bash
+   python -m labs.lab02.main analyze
+
+Параметри для запуску завд. 2:
+* `--targets` (`str`, за замовчуванням: `"labs/lab02/data/targets.json"`) — Шлях до JSON цілей
+* `--timeout` (`float`, за замовчуванням: `2.0`) — Таймаут підключення в секундах
+* `--out-csv` (`str`, за замовчуванням: `"labs/lab02/data/scan_results.csv"`) — Файл для експорту в CSV
+* `--verbose` (прапорець `store_true`, за замовчуванням: `False`) — Детальний вивід логів
